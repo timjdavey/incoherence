@@ -14,7 +14,8 @@ uv run pyright           # check types
 
 CI runs the same four checks on every pull request, on Python 3.12, 3.13 and 3.14. The formatter
 runs in check mode, so unformatted code fails. One more job uses Python 3.12 with the oldest
-dependency versions the package allows. To run that job yourself:
+dependency versions the package allows. That job runs the tests only, because it is there to check
+the numpy and scipy floors. To run it yourself:
 
 ```sh
 uv sync --python 3.12 --resolution lowest-direct
@@ -24,6 +25,9 @@ git restore uv.lock && uv sync
 
 The first line rewrites `uv.lock`. The last line puts it back and discards any uncommitted change
 to that file, so commit your own lockfile changes first.
+
+Changes reach `main` only through a pull request, and the `CI passed` check must be green before it
+can merge.
 
 ## If your change moves a result
 
