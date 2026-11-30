@@ -14,8 +14,8 @@ uv run pyright           # check types
 
 CI runs the same four checks on every pull request, on Python 3.12, 3.13 and 3.14. The formatter
 runs in check mode, so unformatted code fails. One more job uses Python 3.12 with the oldest
-dependency versions the package allows. That job runs the tests only, because it also downgrades
-ruff and pyright. To run it yourself:
+dependency versions the package allows. That job runs the tests only, because it is there to check
+the numpy and scipy floors. To run it yourself:
 
 ```sh
 uv sync --python 3.12 --resolution lowest-direct

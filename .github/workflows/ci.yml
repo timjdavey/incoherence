@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: uv sync --resolution ${{ matrix.resolution }}
-      # The lowest-direct job checks the runtime floors (numpy, scipy). It also downgrades the dev
-      # tools, so the static checks only run against the locked versions.
+      # The lowest-direct job is there to check the runtime floors (numpy, scipy), so it runs the
+      # tests only. The static checks run in the highest jobs.
       - if: matrix.resolution == 'highest'
         run: uv run --no-sync ruff format --check .
       - if: matrix.resolution == 'highest'
